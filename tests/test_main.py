@@ -20,3 +20,13 @@ def test_health_endpoint():
     assert response.json() == {
         "status": "healthy"
     }
+    
+def test_api_info_endpoint():
+    response = client.get("/api/v1/info")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "application": "TechNova Employee Management API",
+        "version": "1.0.0",
+        "environment": "development"
+    }
