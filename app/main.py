@@ -18,3 +18,11 @@ def health():
     return {
         "status": "healthy"
     }
+
+@app.get("/api/v1/info")
+def api_info():
+    return {
+        "application": "TechNova Employee Management API",
+        "version": "1.0.0",
+        "environment": "development"
+    }
